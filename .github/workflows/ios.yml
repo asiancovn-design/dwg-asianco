@@ -4,6 +4,9 @@ on:
     branches: [main]
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   ios:
     runs-on: macos-15-intel
@@ -32,6 +35,15 @@ jobs:
         with:
           name: DWG-ASIANCO-unsigned-ipa
           path: DWG-ASIANCO-unsigned.ipa
+
+      - name: Đăng lên Releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG=ios-v3.0-build${{ github.run_number }}
+          gh release create "$TAG" DWG-ASIANCO-unsigned.ipa --repo "${{ github.repository }}" \
+            --title "DWG ASIANCO iOS 3.0 (build ${{ github.run_number }})" \
+            --notes "File .ipa chưa ký. Cài lên iPhone/iPad bằng Sideloadly hoặc AltStore (đăng nhập Apple ID)."
 
       # ----- Tùy chọn: có tài khoản Apple Developer thì ký thật (ad-hoc / app-store) -----
       - name: Ký và xuất IPA (khi đã khai báo secrets)
