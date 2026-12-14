@@ -1,0 +1,12 @@
+name: Kiểm tra runner
+on: workflow_dispatch
+jobs:
+  linux:
+    runs-on: ubuntu-latest
+    steps: [{run: echo ok}]
+  mac-intel:
+    runs-on: macos-15-intel
+    steps: [{run: sw_vers && xcodebuild -version}]
+  mac-15:
+    runs-on: macos-15
+    steps: [{run: sw_vers && xcodebuild -version}]
