@@ -1,0 +1,19 @@
+DWG ASIANCO v3.0 - CÀI TRÊN iPHONE / iPAD
+
+A. ĐƯA LÊN WEBSITE (làm 1 lần)
+1. Giải nén file DWG-ASIANCO-iOS.zip.
+2. Tải nguyên thư mục "dwg" lên hosting asianco.vn (qua cPanel / FTP),
+   để có địa chỉ: https://asianco.vn/dwg/
+   (bắt buộc https; giữ nguyên các thư mục con lib, wasm).
+
+B. CÀI TRÊN iPHONE / iPAD (mỗi máy)
+1. Mở Safari, vào https://asianco.vn/dwg/
+2. Bấm nút Chia sẻ (ô vuông có mũi tên lên) -> "Thêm vào MH chính" -> Thêm.
+3. Biểu tượng DWG ASIANCO hiện trên màn hình chính, mở như app bình thường.
+   Lần đầu mở 1 file DWG cần có mạng để tải bộ đọc (~8 MB); sau đó dùng được khi không có mạng.
+
+C. MỞ BẢN VẼ
+- Bấm "Mở file" -> chọn file .dwg / .dxf trong ứng dụng Tệp (Files), iCloud, Zalo đã lưu về máy...
+- Ghi chú, dim lưu trên máy theo từng file.
+
+Ghi chú: muốn có app trên App Store / file .ipa cần máy Mac + Xcode + tài khoản Apple Developer (99 USD/năm).

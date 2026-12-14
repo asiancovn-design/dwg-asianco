@@ -1,0 +1,9 @@
+*.apk
+*.idsig
+*.zip
+android/build/
+android/assets/
+android/*.keystore
+ios/www/
+ios/build/
+ios/*.xcodeproj/

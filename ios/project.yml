@@ -1,0 +1,27 @@
+name: DWGAsianco
+options:
+  bundleIdPrefix: vn.asianco
+  deploymentTarget:
+    iOS: "14.0"
+settings:
+  base:
+    MARKETING_VERSION: "3.0"
+    CURRENT_PROJECT_VERSION: "6"
+    SWIFT_VERSION: "5.0"
+    TARGETED_DEVICE_FAMILY: "1,2"
+targets:
+  DWGAsianco:
+    type: application
+    platform: iOS
+    sources:
+      - path: DWGAsianco
+      - path: www
+        type: folder
+        buildPhase: resources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: vn.asianco.dwg
+        PRODUCT_NAME: DWG ASIANCO
+        INFOPLIST_FILE: DWGAsianco/Info.plist
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        GENERATE_INFOPLIST_FILE: NO
