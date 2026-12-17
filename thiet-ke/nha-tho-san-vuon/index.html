@@ -45,6 +45,18 @@ ul{padding-left:1.2em;margin:0}li{margin:0 0 8px}
 .fl{display:grid;gap:10px}
 .fl div{border-left:4px solid var(--acc);padding:4px 0 4px 12px}
 .fl b{display:block}
+.pl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px;align-items:start}
+.pl figure{margin:0}.pl figcaption{font-weight:600;margin:0 0 6px}
+.pl svg{width:100%;height:auto;max-height:560px;display:block;background:var(--soft);border-radius:8px}
+.pl text{font:600 .34px "Be Vietnam Pro",sans-serif;fill:var(--ink);text-anchor:middle;paint-order:stroke;stroke:var(--soft);stroke-width:.12px}
+.pl .f{fill:light-dark(#d8b48c,#7a5534);stroke:var(--ink);stroke-width:.03}
+.pl .a{fill:#a3241c;stroke:var(--ink);stroke-width:.03}
+.pl .wh{fill:light-dark(#fff,#ddd);stroke:var(--ink);stroke-width:.03}
+.pl .ow{fill:none;stroke:var(--ink);stroke-width:.2}
+.pl .iw{stroke:var(--ink);stroke-width:.12}
+.pl .hn{fill:none;stroke:var(--mute);stroke-width:.04;stroke-dasharray:.25 .15}
+.pl .rl{stroke:#a3241c;stroke-width:.06;stroke-dasharray:.15 .1}
+.pl .st{fill:none;stroke:var(--ink);stroke-width:.02}
 footer{background:var(--band);color:#d8cbc2;padding:18px 16px;font-size:14px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -65,7 +77,8 @@ footer{background:var(--band);color:#d8cbc2;padding:18px 16px;font-size:14px}
 <button data-v="ao-ca">Ao cá</button>
 <button data-v="mat-bang">Mặt bằng</button>
 <span class="sp"></span>
-<button id="bRoof" aria-pressed="false">Ngói đỏ</button>
+<button id="bRoof" aria-pressed="false">Ngói xám</button>
+<button id="bInt" aria-pressed="false">Nội thất: tắt</button>
 <button id="bNight" aria-pressed="false">Buổi tối</button>
 <button id="bLb" aria-pressed="true">Ghi chú</button>
 <button id="bRot" aria-pressed="false">Tự xoay</button>
@@ -76,7 +89,7 @@ footer{background:var(--band);color:#d8cbc2;padding:18px 16px;font-size:14px}
 <div><strong>≈ 910 m²</strong><span>khu đất (mặt tiền 18,85 m + 12,03 m, sâu 30 m)</span></div>
 <div><strong>192 m²</strong><span>tầng 1 nhà thờ, gồm hiên rộng 2,2 m</span></div>
 <div><strong>≈ 265 m²</strong><span>sân lát gạch, dựng rạp được 25–30 mâm</span></div>
-<div><strong>40–50</strong><span>người ngồi trong đại sảnh khi trời mưa</span></div>
+<div><strong>≈ 60</strong><span>người ngồi trong đại sảnh (8 mâm) khi trời mưa</span></div>
 </div>
 
 <section class="g2">
@@ -89,7 +102,7 @@ footer{background:var(--band);color:#d8cbc2;padding:18px 16px;font-size:14px}
 <h2>Bố trí cho 8 gia đình về tụ họp</h2>
 <div class="fl">
 <div><b>Tầng 2: gian thờ gia tiên</b>Ban thờ đặt ở gian giữa tầng trên cùng, phía trên không có người ở. Hai gian bên làm 2 phòng nghỉ cho con cháu ở xa về.</div>
-<div><b>Tầng 1: đại sảnh ba gian thông nhau</b>Rộng khoảng 15 × 9,4 m. Ngày thường dùng để tiếp khách. Ngày giỗ, nếu trời mưa, kê được 7–8 mâm cho 40–50 người.</div>
+<div><b>Tầng 1: đại sảnh ba gian thông nhau</b>Rộng khoảng 15 × 9,4 m. Gian giữa đặt bộ trường kỷ và sập gụ để tiếp khách. Hai gian bên kê sẵn 8 mâm tròn, đủ cho khoảng 60 người ngồi khi trời mưa.</div>
 <div><b>Hiên cột gỗ phía trước</b>Hiên rộng 2,2 m có 6 cột gỗ và tam cấp ở giữa, dùng làm chỗ ngồi chuyển tiếp giữa nhà và sân.</div>
 <div><b>Nhà ngang (5,5 × 13,8 m)</b>Gồm bếp lớn để nấu cỗ, kho đồ lễ, chỗ rửa, 2 WC và 1 phòng nghỉ. Hiên có cột nhìn ra sân để dọn mâm cho nhanh.</div>
 <div><b>Sân lát gạch đỏ</b>Ngày giỗ dựng rạp được 25–30 mâm, tức khoảng 150–180 khách. Ngày thường để trống cho con cháu chơi.</div>
@@ -98,15 +111,23 @@ footer{background:var(--band);color:#d8cbc2;padding:18px 16px;font-size:14px}
 </div>
 </section>
 
+<section>
+<h2>Bố trí nội thất</h2>
+<p class="note">Bấm nút “Nội thất” ở thanh trên để xem trong mô hình 3D: mái được bỏ đi để nhìn vào trong từng tầng. Mặt bằng dưới đây có hướng ra đường ở phía dưới, lưới ô 1 m.</p>
+<div class="pl" id="plans"></div>
+</section>
+
 <section class="g2">
 <div>
 <h2>Tường rào và cổng ngõ dựng theo bản vẽ</h2>
 <ul>
 <li>Đoạn mặt tiền thẳng dài 18,85 m, chia module 2.850, trụ 300. Đoạn mặt tiền gãy góc dài 12,03 m.</li>
-<li>Cổng rộng 3.690, đặt giữa 2 trụ 600. Trên cổng có mái ngói cong cùng kiểu với mái nhà, cánh cổng sắt 4 cánh.</li>
+<li>Cổng rộng 3.690, đặt giữa 2 trụ 600. Trên cổng có mái ngói đỏ cùng kiểu với mái nhà, cánh cổng sắt 4 cánh.</li>
 <li>Phần tường dưới cao 0,75 m, ốp đá xanh. Phía trên là song sắt sơn xám. Đầu mỗi trụ có đèn lồng.</li>
-<li>Bình phong đối diện cổng có hình tròn chữ Phúc, giúp che bớt tầm nhìn thẳng vào sân.</li>
-<li>Tường hai bên và phía sau xây kín, cao 2,1 m, có mái ngói như ảnh mẫu.</li>
+<li>Lối vào thẳng từ cổng, không có vật cản, ô tô con ra vào bình thường. Cổng thông thủy khoảng 3,5 m, dưới mái cổng cao gần 3 m. Bên trong có dải quay đầu rộng 5 m chạy trước nhà ngang, chỗ đậu được 3–4 xe ở góc sân.</li>
+<li>Bình phong chữ Phúc được dời về trục giữa nhà thờ, đặt sát rào trước để không cản đường xe.</li>
+<li>Dọc rào trước trồng cau voi, khoảng cách 3 m một cây. Vườn phía sau trồng cây lâu năm tán lớn như xoài, mít, nhãn, bưởi.</li>
+<li>Tường hai bên và phía sau xây kín, cao 2,1 m, có mái ngói.</li>
 </ul>
 </div>
 <div>
@@ -127,7 +148,7 @@ footer{background:var(--band);color:#d8cbc2;padding:18px 16px;font-size:14px}
 <li>Đây là phương án ý tưởng. Kích thước nhà và vị trí các hạng mục là giả định dựa trên bản vẽ tường rào. Cần đo hiện trạng và mốc ranh thực tế.</li>
 <li>Đã chốt: “Sân anh Quyền” và “Sân nhà mẹ” dùng chung một cổng ngõ (rộng 3.690, theo bản vẽ). Bình phong và sân lát gạch nối liền hai bên.</li>
 <li>Đã chốt: nhà quay hướng Đông Bắc, nhìn ra đường bê tông, không xem hướng theo tuổi. Mặt tiền đón nắng sáng, chiều nắng tây chiếu vào phía sau vườn nên nhà mát. Cần xin phép xây dựng.</li>
-<li>Màu ngói có hai lựa chọn: xám như ảnh mẫu hoặc đỏ đồng bộ với cổng mẫu. Bấm nút “Ngói đỏ” ở trên để so sánh.</li>
+<li>Đã chốt: lợp ngói đỏ. Mái làm đơn giản, hiện đại hơn: độ cong nhẹ, đầu đao chỉ hơi vểnh, bỏ hoa văn trang trí trên bờ nóc.</li>
 </ul>
 </section>
 </div></main>
@@ -136,9 +157,10 @@ footer{background:var(--band);color:#d8cbc2;padding:18px 16px;font-size:14px}
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
 <script>
 {
-const AR=[["Khu đất",910],["Sân lát gạch",265],["Tầng 1 nhà thờ",192],["Vườn cây, cỏ",190],["Tầng 2 nhà thờ",91],["Nhà ngang",76],["Ao cá",55]];
+const AR=[["Khu đất",910],["Sân lát gạch",265],["Tầng 1 nhà thờ",192],["Vườn cây lâu năm, cỏ",190],["Tầng 2 nhà thờ",91],["Nhà ngang",76],["Ao cá",55]];
 document.getElementById('areas').innerHTML=AR.map(([n,a])=>`<div class="row"><span>${n}</span><i style="width:${a/910*100}%"></i><em>${a} m²</em></div>`).join('');
 
+const PLANS=[];
 const view=document.getElementById('view');
 if(!window.THREE){document.getElementById('load').textContent='Không tải được thư viện 3D. Hãy kiểm tra mạng rồi tải lại trang.';}
 else{
@@ -157,7 +179,7 @@ const texCon=cv(256,256,(g,w,h)=>{g.fillStyle='#b9b6ae';g.fillRect(0,0,w,h);for(
 // ---------- materials ----------
 const S=(c,o={})=>{const m=new T.MeshStandardMaterial(Object.assign({color:c,roughness:.85},o));m.color.convertSRGBToLinear();m.emissive.convertSRGBToLinear();return m};
 const M={plaster:S('#f2eee6'),plaster2:S('#e7e1d6'),wood:S('#6e2f1c',{roughness:.6}),woodD:S('#43200f',{roughness:.6}),
-tile:S('#5d636b',{map:texTile,side:T.DoubleSide}),ridge:S('#3f4449'),stone:S('#b5ada1'),stoneD:S('#8d877d'),
+tile:S('#b4553a',{map:texTile,side:T.DoubleSide}),ridge:S('#7a2e1c'),floor:S('#a8774f',{roughness:.7}),tileF:S('#d9cbb5'),white:S('#f7f7f5',{roughness:.3}),stone:S('#b5ada1'),stoneD:S('#8d877d'),
 pave:S('#ffffff',{map:texBrick}),grass:S('#ffffff',{map:texGrass}),grassOut:S('#5f8a3f'),clad:S('#ffffff',{map:texStone}),
 pillar:S('#e6dccb'),iron:S('#3b4045',{metalness:.5,roughness:.5}),lat:S('#ffffff',{map:texLat,roughness:.6}),
 glass:S('#26323a',{roughness:.2,metalness:.3,emissive:'#000000'}),con:S('#ffffff',{map:texCon}),
@@ -216,8 +238,9 @@ flat(lot,[[23.6,12.6],[24.6,12.6],[24.6,21.5],[23.6,21.5]],.025,M.pave,[],.45);
 flat(lot,[[7.4,25.8],[26,25.8],[26,26.6],[7.4,26.6]],.025,M.pave,[],.45);
 
 // ---------- curved roof ----------
-function roof(p,o){const{cx=0,cz=0,W,D,y0,H,band=0,lift=.5,ridge=true}=o;const m=Math.min(W,D),eM=band||m;
- const hy=(e,x,z)=>y0+H*Math.pow(e/eM,1.45)+lift*Math.exp(-((W-Math.abs(x))+(D-Math.abs(z)))/(.42*m));
+const ROOFS=[];
+function roof(p,o){const gr=new T.Group();p.add(gr);p=gr;ROOFS.push(gr);const{cx=0,cz=0,W,D,y0,H,band=0,lift=.5,ridge=true}=o;const m=Math.min(W,D),eM=band||m;
+ const hy=(e,x,z)=>y0+H*Math.pow(e/eM,1.2)+lift*Math.exp(-((W-Math.abs(x))+(D-Math.abs(z)))/(.42*m));
  const P=[],U=[],N=Math.max(6,Math.round(eM*3));
  for(const ax of['z','x'])for(const sx of[-1,1]){const L0=ax==='z'?W:D,Sn=Math.round(L0*2)+4,rows=[];
   for(let i=0;i<=N;i++){const e=eM*i/N,half=L0-e,r=[];for(let j=0;j<=Sn;j++){const s=-half+2*half*j/Sn,x=ax==='z'?s:sx*(W-e),z=ax==='z'?sx*(D-e):s;r.push([cx+x,hy(e,x,z),cz+z,s,e])}rows.push(r)}
@@ -228,11 +251,11 @@ function roof(p,o){const{cx=0,cz=0,W,D,y0,H,band=0,lift=.5,ridge=true}=o;const m
  // hip ridges with curled tips
  const tube=(pts,r)=>{const o=new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(pts.map(q=>new T.Vector3(...q))),48,r,6),M.ridge);p.add(o)};
  for(const sx of[-1,1])for(const sz of[-1,1]){const pts=[];for(let i=0;i<=10;i++){const e=eM*(1-i/10),x=sx*(W-e),z=sz*(D-e);pts.push([cx+x,hy(e,x,z)+.1,cz+z])}
-  const l=pts[10],k=Math.min(1,m/4);pts.push([l[0]+sx*.3*k,l[1]+.25*k,l[2]+sz*.3*k],[l[0]+sx*.4*k,l[1]+.6*k,l[2]+sz*.4*k]);tube(pts,.05+m*.012)}
+  const l=pts[10],k=Math.min(1,m/4);pts.push([l[0]+sx*.22*k,l[1]+.12*k,l[2]+sz*.22*k]);tube(pts,.04+m*.009)}
  if(!band&&ridge){const yR=y0+H+.15,lr=Math.abs(W-D);const along=W>=D;const b=box(p,along?lr+.3:.34,.36,along?.34:lr+.3,cx,yR,cz,M.ridge);
   for(const s of[-1,1]){const ex=along?[cx+s*lr/2,yR,cz]:[cx,yR,cz+s*lr/2],d=along?[s,0]:[0,s];
-   const k=Math.min(1,m/4);tube([ex,[ex[0]+d[0]*.35*k,yR+.1*k,ex[2]+d[1]*.35*k],[ex[0]+d[0]*.55*k,yR+.55*k,ex[2]+d[1]*.55*k],[ex[0]+d[0]*.4*k,yR+.85*k,ex[2]+d[1]*.4*k]],.07+m*.012)}}
- return{yR:y0+H}}
+   box(p,.42,.5,.42,ex[0],yR+.08,ex[2],M.ridge)}}
+ return gr}
 
 // ---------- doors & windows ----------
 function panel(p,x,y,z,w,h,ry,kind){const g=new T.Group();g.position.set(x,y,z);g.rotation.y=ry;p.add(g);
@@ -245,7 +268,9 @@ function panel(p,x,y,z,w,h,ry,kind){const g=new T.Group();g.position.set(x,y,z);
 const H=new T.Group();lot.add(H);const hx=15.5,hz=19;
 box(H,16,.6,12,hx,.3,hz,M.stone);box(H,16.2,.08,12.2,hx,.62,hz,M.stoneD);
 for(let i=0;i<3;i++)box(H,4.4-i*.3,.2,.35,hx,.1+i*.2,12.85-.35*(2-i)+.0,M.stone);
-box(H,15,3.6,9.4,hx,2.4,19.9,M.plaster);
+function rw(p,x0,x1,z0,z1,y,h,m=M.plaster,t=.2){box(p,x1-x0,h,t,(x0+x1)/2,y+h/2,z0+t/2,m);box(p,x1-x0,h,t,(x0+x1)/2,y+h/2,z1-t/2,m);box(p,t,h,z1-z0-2*t,x0+t/2,y+h/2,(z0+z1)/2,m);box(p,t,h,z1-z0-2*t,x1-t/2,y+h/2,(z0+z1)/2,m)}
+rw(H,8,23,15.2,24.6,.6,3.6);box(H,14.6,.02,9,hx,.63,19.9,M.tileF);
+const SL=new T.Group();H.add(SL);box(SL,2,.2,9.4,9,4.15,19.9,M.floor);box(SL,11.7,.2,9.4,17.15,4.15,19.9,M.floor);box(SL,1.3,.2,5.1,10.65,4.15,17.75,M.floor);
 // front doors on z=15.2 face
 panel(H,hx,1.95,15.18,3.2,2.6,0,'door');panel(H,11.9,1.95,15.18,2.2,2.6,0,'door');panel(H,19.1,1.95,15.18,2.2,2.6,0,'door');
 panel(H,9.3,2.1,15.18,1.2,1.5,0,'win');panel(H,21.7,2.1,15.18,1.2,1.5,0,'win');
@@ -259,36 +284,94 @@ for(const x of cols)box(H,.16,.2,1.9,x,3.85,14.3,M.wood);
 for(const x of[13.8,17.2])box(H,.28,2,.04,x,2.2,13.22,M.red);
 box(H,3,.6,.06,hx,3.6,15.15,M.red);box(H,2.7,.4,.07,hx,3.6,15.13,M.gold);
 // lower skirt roof
-roof(H,{cx:hx,cz:hz,W:8.7,D:7,y0:3.95,H:1.25,band:3,lift:.55});
+const RS=roof(H,{cx:hx,cz:hz,W:8.7,D:7,y0:3.95,H:1.25,band:3,lift:.22});
 // upper floor
-box(H,11.4,3.5,8,hx,6.0,19,M.plaster);
-panel(H,hx,6.0,14.98,3.4,2.5,0,'door');
-for(const x of[11.4,19.6])panel(H,x,6.15,14.98,1.3,1.5,0,'win');
-for(const z of[17.5,20.5])for(const s of[-1,1])panel(H,hx+s*5.72,6.15,z,1.2,1.4,s*PI/2,'win');
-for(const x of[12,19])panel(H,x,6.15,23.02,1.2,1.4,0,'win');
+const UP=new T.Group();H.add(UP);rw(UP,9.8,21.2,15,23,4.25,3.4);
+panel(UP,hx,6.0,14.98,3.4,2.5,0,'door');
+for(const x of[11.4,19.6])panel(UP,x,6.15,14.98,1.3,1.5,0,'win');
+for(const z of[17.5,20.5])for(const s of[-1,1])panel(UP,hx+s*5.72,6.15,z,1.2,1.4,s*PI/2,'win');
+for(const x of[12,19])panel(UP,x,6.15,23.02,1.2,1.4,0,'win');
 // upper wooden frieze
-box(H,11.6,.3,8.2,hx,7.65,19,M.wood);
-roof(H,{cx:hx,cz:hz,W:7.1,D:5.4,y0:7.55,H:2.9,lift:.75});
+const FR=box(H,11.6,.3,8.2,hx,7.8,19,M.wood);
+const RM=roof(H,{cx:hx,cz:hz,W:7.1,D:5.4,y0:7.55,H:2.6,lift:.28});
 // ridge ornament: moon + lightning rods
-{const yR=7.55+2.9+.15;const moon=new T.Mesh(new T.SphereGeometry(.32,16,12),M.gold);moon.position.set(hx,yR+.55,hz);H.add(moon);
- for(const s of[-1,1]){const t=new T.Mesh(new T.TorusGeometry(.4,.06,6,12,PI),M.ridge);t.position.set(hx+s*.75,yR+.25,hz);H.add(t);
-  cyl(H,.02,1.4,hx+s*1.7,yR+.8,hz,M.iron,6);}}
+{const yR=7.55+2.6+.15;for(const s of[-1,1])cyl(RM,.02,1.4,hx+s*.85,yR+.8,hz,M.iron,6)}
 
 // ---------- side wing (nhà ngang) ----------
 const Wg=new T.Group();lot.add(Wg);
 box(Wg,5.5,.45,13.8,3.55,.225,17.5,M.stone);
-box(Wg,3.8,3.2,13,2.9,2.05,17.5,M.plaster);
+rw(Wg,1,4.8,11,24,.45,3.2);box(Wg,3.6,.02,12.8,2.9,.47,17.5,M.tileF);
 [12,14.6,17.2,19.8,22.4].forEach((z,i)=>panel(Wg,4.82,1.75,z,i===2?2:1.4,i===2?2.4:1.4,PI/2,i===2?'door':'door'));
 for(let z=11.2;z<=23.9;z+=2.53){cyl(Wg,.14,3,6.0,1.95,z,M.wood,12)}
 box(Wg,.2,.24,13.2,6.0,3.45,17.5,M.wood);
-roof(Wg,{cx:3.55,cz:17.5,W:3.05,D:7.6,y0:3.45,H:2.1,lift:.45});
+const RW=roof(Wg,{cx:3.55,cz:17.5,W:3.05,D:7.6,y0:3.45,H:1.9,lift:.2});
+
+
+// ---------- interior (shared by 3D and plans) ----------
+function drawPlans(IN){const names=[['f1','Tầng 1 nhà thờ: đại sảnh và hiên'],['f2','Tầng 2 nhà thờ: gian thờ và phòng nghỉ'],['wing','Nhà ngang: bếp, kho, WC, phòng nghỉ']];
+ document.getElementById('plans').innerHTML=names.map(([k,t])=>{const F=IN[k],[x0,x1,z0,z1]=F.b,pd=.6,W=x1-x0+2*pd,Hh=z1-z0+2*pd,X=x=>(x1-x+pd).toFixed(2),Y=z=>(z1-z+pd).toFixed(2);let o='';
+  for(let x=Math.ceil(x0);x<=x1;x++)o+=`<line x1="${X(x)}" y1="${Y(z1)}" x2="${X(x)}" y2="${Y(z0)}" stroke="currentColor" stroke-opacity=".08" stroke-width=".02"/>`;
+  for(let z=Math.ceil(z0);z<=z1;z++)o+=`<line x1="${X(x0)}" y1="${Y(z)}" x2="${X(x1)}" y2="${Y(z)}" stroke="currentColor" stroke-opacity=".08" stroke-width=".02"/>`;
+  if(F.hien)o+=`<rect class="hn" x="${X(F.hien[1])}" y="${Y(F.hien[3])}" width="${F.hien[1]-F.hien[0]}" height="${F.hien[3]-F.hien[2]}"/>`;
+  (F.cols||[]).forEach(([x,z])=>o+=`<circle class="f" cx="${X(x)}" cy="${Y(z)}" r=".18"/>`);
+  const r=(x,z,w,d,c='f')=>`<rect class="${c}" x="${X(x+w/2)}" y="${Y(z+d/2)}" width="${w}" height="${d}"/>`;
+  for(const[k2,x,z,a,b]of F.it){
+   if(k2==='tbl'){o+=`<circle class="f" cx="${X(x)}" cy="${Y(z)}" r=".6"/>`;for(let i=0;i<8;i++){const t=i*Math.PI/4;o+=`<circle class="f" cx="${X(x+Math.cos(t)*.95)}" cy="${Y(z+Math.sin(t)*.95)}" r=".17"/>`}}
+   else if(k2==='sofa')o+=r(x,z+.9,2.2,.6)+r(x-1.4,z,.65,.6)+r(x+1.4,z,.65,.6)+r(x,z,1.2,.6);
+   else if(k2==='altar')o+=r(x,z,a,b,'a');
+   else if(k2==='wc')o+=r(x,z,.42,.6,'wh');
+   else if(k2==='bed')o+=r(x,z,a,b,'wh');
+   else if(k2==='burner')o+=`<circle class="st" cx="${X(x)}" cy="${Y(z)}" r=".28"/>`;
+   else if(k2==='stair'){o+=r(x,z,a,b,'wh');for(let i=1;i<14;i++)o+=`<line class="st" x1="${X(x-a/2)}" x2="${X(x+a/2)}" y1="${Y(z-b/2+b*i/14)}" y2="${Y(z-b/2+b*i/14)}"/>`}
+   else if(k2==='hole')o+=r(x,z,a,b,'hn');
+   else if(k2==='wall')o+=`<line class="iw" x1="${X(x)}" y1="${Y(z)}" x2="${X(a)}" y2="${Y(b)}"/>`;
+   else if(k2==='rail')o+=`<line class="rl" x1="${X(x)}" y1="${Y(z)}" x2="${X(a)}" y2="${Y(b)}"/>`;
+   else o+=r(x,z,a,b)}
+  const bd=F.body;o+=`<rect class="ow" x="${X(bd[1]-.1)}" y="${Y(bd[3]-.1)}" width="${(bd[1]-bd[0]-.2).toFixed(2)}" height="${(bd[3]-bd[2]-.2).toFixed(2)}"/>`;
+  F.lb.forEach(([t2,x,z])=>o+=`<text x="${X(x)}" y="${Y(z)}" dy=".12">${t2}</text>`);
+  const dims=`${(bd[1]-bd[0]).toFixed(1).replace('.',',')} × ${(bd[3]-bd[2]).toFixed(1).replace('.',',')} m`;
+  return `<figure><figcaption>${t} · ${dims}</figcaption><svg viewBox="0 0 ${W.toFixed(2)} ${Hh.toFixed(2)}" role="img" aria-label="${t}">${o}</svg></figure>`}).join('')}
+const IN={
+f1:{y:.6,h:3.55,b:[7.5,23.5,13,24.6],body:[8,23,15.2,24.6],hien:[7.5,23.5,13,15.2],cols:[8,11,13.8,17.2,20,23].map(x=>[x,13.4]),
+ it:[['tbl',9.3,16.7],['tbl',12.3,16.7],['tbl',9.3,19.2],['tbl',12.4,19.4],['tbl',21.7,16.7],['tbl',18.7,16.7],['tbl',21.7,19.2],['tbl',18.6,19.4],
+ ['sofa',15.5,18.2],['sap',15.5,21.6,2.2,1.6],['tu',15.5,24.2,3,.5,1.2],['stair',10.65,22.3,1.3,4],
+ ['wall',21,22.4,23,22.4],['wall',21,22.4,21,23.6],['wc',22.2,24.1]],
+ lb:[['Đại sảnh: 8 mâm, khoảng 60 người',15.5,15.75],['Trường kỷ tiếp khách',15.5,19.3],['Sập gụ',15.5,21.6],['Tủ chè',15.5,23.6],['Thang',10.65,23.6],['WC',22,23.4],['Hiên cột gỗ',15.5,14.1]]},
+f2:{y:4.25,h:3.4,b:[9.8,21.2,15,23],body:[9.8,21.2,15,23],
+ it:[['altar',15.5,22.45,2.6,.7],['sap',15.5,20.2,1.6,.9],['bed',11.0,16.1,1.8,2],['tu',13.2,18.2,.6,1.6,2],['bed',20,16.1,1.8,2],['tu',17.8,18.2,.6,1.6,2],['wc',20.4,22.5],
+ ['wall',13.6,15,13.6,19.6],['wall',13.6,20.8,13.6,23],['wall',17.4,15,17.4,19.6],['wall',17.4,20.8,17.4,23],['wall',9.8,19.6,12.4,19.6],['wall',18.6,19.6,21.2,19.6],['wall',19,19.6,19,21.6],['wall',19,22.6,19,23],['rail',11.3,20.3,11.3,23],['hole',10.65,21.65,1.3,2.7]],
+ lb:[['Gian thờ gia tiên',15.5,17.2],['Ban thờ',15.5,21.6],['Phòng nghỉ 1',11,18.6],['Phòng nghỉ 2',20,18.6],['WC',20.4,21.2],['Sảnh thang',12.4,21.9]]},
+wing:{y:.45,h:3.15,b:[.8,6.3,10.6,24.4],body:[1,4.8,11,24],hien:[4.8,6.3,10.6,24.4],cols:[11.2,13.73,16.26,18.79,21.32,23.85].map(z=>[6,z]),
+ it:[['wall',1,13.6,3.6,13.6],['wall',1,19.4,3.6,19.4],['wall',1,21.6,3.6,21.6],['wall',2.9,21.6,2.9,24],['bed',2.2,12.3,2,1.6],
+ ['kit',1.45,16.5,.7,5.4],['burner',1.45,14.5],['burner',1.45,15.5],['kit',3.4,16.8,1,2.6],['tu',1.35,20.5,.5,2,2],['wc',1.9,23.5],['wc',3.9,23.5]],
+ lb:[['Phòng nghỉ',2.9,12.9],['Bếp nấu cỗ',2.6,18.8],['Kho đồ lễ',2.6,20.5],['WC',1.9,22.4],['WC',3.9,22.4],['Hiên dọn mâm',5.55,17.6]]}};
+function furn(p,F){const y=F.y;for(const[k,x,z,a,b,c]of F.it){
+ if(k==='tbl'){cyl(p,.6,.05,x,y+.75,z,M.woodD,20);cyl(p,.07,.72,x,y+.36,z,M.woodD,8);for(let i=0;i<8;i++){const t=i*PI/4;cyl(p,.17,.45,x+Math.cos(t)*.95,y+.225,z+Math.sin(t)*.95,M.wood,10)}}
+ else if(k==='sofa'){box(p,2.2,.45,.6,x,y+.225,z+.9,M.woodD);box(p,2.2,.6,.08,x,y+.75,z+1.18,M.woodD);for(const s of[-1,1])box(p,.65,.45,.6,x+s*1.4,y+.225,z,M.woodD);box(p,1.2,.5,.6,x,y+.25,z,M.wood)}
+ else if(k==='sap')box(p,a,.45,b,x,y+.225,z,M.woodD);
+ else if(k==='tu')box(p,a,c||1.4,b,x,y+(c||1.4)/2,z,M.woodD);
+ else if(k==='kit'){box(p,a,.85,b,x,y+.425,z,M.plaster2);box(p,a+.04,.04,b+.04,x,y+.87,z,M.stoneD)}
+ else if(k==='burner')cyl(p,.28,.12,x,y+.95,z,M.iron,14);
+ else if(k==='bed'){box(p,a,.3,b,x,y+.15,z,M.woodD);box(p,a-.1,.18,b-.1,x,y+.39,z,M.white);if(a<b)box(p,a,.9,.08,x,y+.45,z-b/2,M.woodD);else box(p,.08,.9,b,x-a/2,y+.45,z,M.woodD)}
+ else if(k==='wc'){box(p,.4,.42,.55,x,y+.21,z,M.white);box(p,.42,.35,.16,x,y+.6,z+.25,M.white)}
+ else if(k==='altar'){box(p,a,1.2,b,x,y+.6,z,M.woodD);box(p,a-.5,.3,b-.25,x,y+1.35,z-.05,M.wood);cyl(p,.16,.18,x,y+1.6,z,M.gold,12);box(p,a,.6,.05,x,y+2.6,z+b/2-.02,M.red);box(p,a-.3,.4,.06,x,y+2.6,z+b/2-.03,M.gold);for(const s of[-1,1])box(p,.2,1.6,.05,x+s*(a/2+.25),y+1.6,z+b/2-.02,M.red)}
+ else if(k==='stair'){const n=14,r=(4.25-y)/n,dz=b/n;for(let i=0;i<n;i++){const hh=(i+1)*r;box(p,a,hh,dz,x,y+hh/2,z+b/2-dz*(i+.5),M.wood)}}
+ else if(k==='wall'){const L=Math.hypot(a-x,b-z);box(p,L+.12,F.h,.12,(x+a)/2,y+F.h/2,(z+b)/2,M.plaster,Math.atan2(-(b-z),a-x))}
+ else if(k==='rail'){const L=Math.hypot(a-x,b-z);box(p,L,.9,.06,(x+a)/2,y+.45,(z+b)/2,M.wood,Math.atan2(-(b-z),a-x))}}}
+drawPlans(IN);const F1=new T.Group(),F2=new T.Group(),FW=new T.Group();H.add(F1);UP.add(F2);Wg.add(FW);furn(F1,IN.f1);furn(F2,IN.f2);furn(FW,IN.wing);
+
+// ---------- cars ----------
+function car(x,z,ry,col){const g=new T.Group();g.position.set(x,0,z);g.rotation.y=ry;lot.add(g);const m=S(col,{roughness:.35,metalness:.4});
+ box(g,1.8,.62,4.5,0,.6,0,m);box(g,1.6,.55,2.3,0,1.18,-.2,m);box(g,1.62,.4,2.0,0,1.2,-.2,M.glass);
+ for(const a of[-1,1])for(const b of[-1,1]){const w=new T.Mesh(new T.CylinderGeometry(.33,.33,.24,14),M.iron);w.rotation.z=PI/2;w.position.set(a*.85,.33,b*1.45);g.add(w)}}
+car(7.4,5.2,0,'#e9e9e6');car(9.9,5.2,0,'#9aa1a8');car(12.4,5.2,0,'#2c3e5c');car(3.8,4.2,PI,'#b0262a');
 
 // ---------- pavilion on pond ----------
 const Pv=new T.Group();lot.add(Pv);const px=27.4,pz=19.4;
 box(Pv,3.4,.2,3.4,px,.25,pz,M.wood);for(const a of[-1,1])for(const b of[-1,1]){cyl(Pv,.12,2.8,px+a*1.45,1.65,pz+b*1.45,M.wood);cyl(Pv,.12,.7,px+a*1.45,-.1,pz+b*1.45,M.stoneD)}
 for(const s of[-1,1]){box(Pv,3,.08,.08,px,.85,pz+s*1.45,M.wood);box(Pv,.08,.08,3,px+s*1.45,.85,pz,M.wood)}
 box(Pv,1.2,.7,1.2,px,.65,pz,M.stone);
-roof(Pv,{cx:px,cz:pz,W:2.4,D:2.4,y0:3.0,H:1.5,lift:.45});
+roof(Pv,{cx:px,cz:pz,W:2.4,D:2.4,y0:3.0,H:1.4,lift:.2});
 box(Pv,.25,.25,.25,px,4.6,pz,M.gold);
 // deck from courtyard
 box(lot,2,.15,1.6,25.4,.12,9.5,M.wood);
@@ -304,7 +387,7 @@ const pin=pondIn(.78);for(let i=0;i<16;i++){const t=rnd()*2*PI,rr=.25+.65*Math.s
 const kois=[];for(let i=0;i<9;i++){const k=new T.Group();const b=new T.Mesh(new T.SphereGeometry(.13,10,8),i%3?M.koi:M.koiW);b.scale.set(1,.55,2.6);k.add(b);const tl=new T.Mesh(new T.ConeGeometry(.1,.25,6),M.koi);tl.rotation.x=PI/2;tl.position.z=-.4;k.add(tl);lot.add(k);kois.push({k,ph:rnd()*6.28,sp:.12+rnd()*.12,rx:.9+rnd()*1,rz:2+rnd()*3.2,cz:12+rnd()*1.2})}
 
 // ---------- screen wall (bình phong) ----------
-{const g=new T.Group();g.position.set(3.8,0,4.6);lot.add(g);box(g,3.8,.3,.7,0,.15,0,M.stone);box(g,3.4,2.1,.36,0,1.35,0,M.plaster2);
+{const g=new T.Group();g.position.set(16.6,0,3.4);lot.add(g);box(g,3.8,.3,.7,0,.15,0,M.stone);box(g,3.4,2.1,.36,0,1.35,0,M.plaster2);
  for(const s of[-1,1])box(g,.42,2.4,.46,s*1.75,1.35,0,M.pillar);
  const d=new T.Mesh(new T.CylinderGeometry(.62,.62,.42,28),M.ridge);d.rotation.x=PI/2;d.position.set(0,1.45,0);g.add(d);
  const r=new T.Mesh(new T.TorusGeometry(.5,.05,6,28),M.gold);r.position.set(0,1.45,-.22);g.add(r);const r2=r.clone();r2.position.z=.22;g.add(r2);
@@ -320,7 +403,7 @@ function fenceLine(a,b,items){const dx=b[0]-a[0],dz=b[1]-a[1],L=Math.hypot(dx,dz
   else if(t==='P'){box(g,w,3.0,.6,c,1.5,0,M.pillar);box(g,w+.12,.12,.72,c,3.0,0,M.pillar);box(g,.2,.3,.2,c,2.35,-.42,M.lamp);box(g,.04,.04,.15,c,2.55,-.33,M.iron)}
   else if(t==='g'){const n=4,lw=w/n;for(let i=0;i<n;i++){const lc=c-w/2+lw*(i+.5);box(g,lw-.06,.07,.07,lc,.12,0,M.iron);box(g,lw-.06,.07,.07,lc,2.25,0,M.iron);box(g,lw-.06,.06,.06,lc,1.2,0,M.iron);box(g,.07,2.2,.07,lc-lw/2+.06,1.18,0,M.iron);box(g,.07,2.2,.07,lc+lw/2-.06,1.18,0,M.iron);for(let j=1;j<8;j++)bars.push([g,lc-lw/2+.06+(lw-.12)*j/8,1.18,0,2.1])}
    box(g,w+1.2,.24,.22,c,3.1,-.28,M.wood);box(g,w+1.2,.24,.22,c,3.1,.28,M.wood);
-   roof(g,{cx:c,cz:0,W:w/2+1.05,D:1.35,y0:3.2,H:1.05,lift:.4});
+   roof(g,{cx:c,cz:0,W:w/2+1.05,D:1.35,y0:3.2,H:1.0,lift:.15});
    cyl(g,.2,.9,c,3.6,0,M.woodD,8)}
   else if(t==='w'){box(g,w,2.1,.22,c,1.05,0,M.plaster);box(g,w,.35,.24,c,.175,0,M.stoneD);for(const sd of[-1,1]){const tt=box(g,w,.05,.32,c,2.2,sd*.12,M.tile);tt.rotation.x=sd*.5}box(g,w,.1,.1,c,2.3,0,M.ridge)}
   else if(t==='q'){box(g,w,2.4,.36,c,1.2,0,M.plaster2);box(g,w+.1,.1,.46,c,2.45,0,M.ridge)}}}
@@ -331,27 +414,31 @@ const ang=[['p',.3]];for(let i=0;i<4;i++)ang.push(['f',2.63],['p',.3]);fenceLine
 fenceLine([0,30],[0,0],bays(30));fenceLine([XR,P2[1]],[XR,ZB],bays(ZB-P2[1]));fenceLine([XR,ZB],[0,ZB],bays(XR));
 {const g=new T.BoxGeometry(.03,1.3,.03),g2=new T.BoxGeometry(.035,2.1,.035);for(const[p,x,y,z,h]of bars){const o=new T.Mesh(h?g2:g,M.iron);o.position.set(x,y,z);p.add(o)}}
 // hedge inside front fence
-for(const[x0,x1]of[[6.5,18.6]]){box(lot,x1-x0,.7,.6,(x0+x1)/2,.35,.55,M.leaf[2])}
+for(const[x0,x1]of[[6.5,14.6],[18.6,18.6]]){box(lot,x1-x0,.7,.6,(x0+x1)/2,.35,.55,M.leaf[2])}
 
 // ---------- plants ----------
+const M2={cv:S('#bdb7ac'),cs:S('#5f8f3a')};
 function tree(p,x,z,s=1,kind='round'){const g=new T.Group();g.position.set(x,0,z);p.add(g);
+ if(kind==='cauvoi'){const h=7.5*s;cyl(g,.2,h,0,h/2,0,M2.cv,10,.3);cyl(g,.17,1.4,0,h+.7,0,M2.cs,10,.2);
+  for(let i=0;i<11;i++){const a=i/11*2*PI+rnd()*.3,up=i%3?-.5:.2;const l=new T.Mesh(new T.ConeGeometry(.3,3.2,4),M.leaf[i%3]);l.scale.z=.2;l.position.set(Math.cos(a)*1.3,h+1.4+up*.6,Math.sin(a)*1.3);l.lookAt(Math.cos(a)*4,h+1.4+up*2.4,Math.sin(a)*4);l.rotateX(PI/2);g.add(l)}return g}
  if(kind==='palm'){const h=5.5*s;const t=cyl(g,.09,h,0,h/2,0,M.trunk,8,.07);for(let i=0;i<9;i++){const l=new T.Mesh(new T.ConeGeometry(.22,1.9,4),M.leaf[i%3]);l.scale.z=.25;const a=i/9*2*PI;l.position.set(Math.cos(a)*.7,h-.2,Math.sin(a)*.7);l.lookAt(Math.cos(a)*3,h-1.3,Math.sin(a)*3);l.rotateX(PI/2);g.add(l)}}
  else if(kind==='pot'){cyl(g,.42,.6,0,.3,0,M.pot,14,.55);cyl(g,.06,.7,0,.9,0,M.trunk,6);for(let i=0;i<3;i++){const o=new T.Mesh(new T.IcosahedronGeometry(.38*s,0),M.leaf[i%4]);o.position.set((rnd()-.5)*.6,1.25+rnd()*.4,(rnd()-.5)*.6);o.scale.y=.6;g.add(o)}}
  else if(kind==='shrub'){const o=new T.Mesh(new T.IcosahedronGeometry(.6*s,1),M.leaf[(rnd()*4)|0]);o.position.y=.45*s;o.scale.y=.75;g.add(o)}
  else{const h=1.8*s;cyl(g,.14*s,h,0,h/2,0,M.trunk,7,.1*s);const n=4+(rnd()*3|0);for(let i=0;i<n;i++){const o=new T.Mesh(new T.IcosahedronGeometry((.9+rnd()*.6)*s,1),M.leaf[(rnd()*4)|0]);o.position.set((rnd()-.5)*1.6*s,h+(.3+rnd()*1.1)*s,(rnd()-.5)*1.6*s);g.add(o)}}
  return g}
 // back orchard
-for(let x=2;x<30;x+=3.6)tree(lot,x+rnd()*.6,28.2,1+rnd()*.3);
+for(let x=2.2;x<30;x+=4.3)tree(lot,x+rnd()*.5,27.9,1.55+rnd()*.3);
 for(let x=9;x<24;x+=3.4)tree(lot,x,24.8-(rnd()*.3),.7,'shrub');
 // left side behind wing, right side near pavilion
 tree(lot,1.8,26,1.1);tree(lot,25.5,26.8,1.2);tree(lot,29.4,24,1);tree(lot,29.6,27.8,1);
 // areca palms along left & pond
-[[1.2,9.6],[6.8,9.8],[1.4,2.4]].forEach(([x,z])=>tree(lot,x,z,1,'palm'));
-[[24.9,4.2],[29.8,5.2],[30,10],[30,15.5],[24.8,17]].forEach(([x,z])=>tree(lot,x,z,.9+rnd()*.25,'palm'));
+[[1.2,9.6]].forEach(([x,z])=>tree(lot,x,z,1,'palm'));
+[[30,10],[30,15.5],[24.8,17]].forEach(([x,z])=>tree(lot,x,z,.9+rnd()*.25,'palm'));
 // bonsai pots at house steps and courtyard edge
 [[12.9,12.4],[18.1,12.4]].forEach(([x,z])=>tree(lot,x,z,1.3,'pot'));
-for(let x=8.5;x<23;x+=2.4)tree(lot,x,2.0,.9,'pot');
-[[0.9,5.5],[0.9,7.6],[23.9,7],[23.9,3]].forEach(([x,z])=>tree(lot,x,z,1,'shrub'));
+[.9,7.0,10.0,13.0,19.5].forEach(x=>tree(lot,x,1.45,1,'cauvoi'));
+for(const t of[.2,.45,.7,.95]){const x=P1[0]+(P2[0]-P1[0])*t-Math.sin(a8)*1.4,z=P1[1]+(P2[1]-P1[1])*t+Math.cos(a8)*1.4;tree(lot,x,z,1,'cauvoi')}
+[[23.9,7]].forEach(([x,z])=>tree(lot,x,z,1,'shrub'));
 // stone table by pond
 cyl(lot,.6,.08,25.6,.75,14.5,M.stone,16);cyl(lot,.15,.7,25.6,.37,14.5,M.stone,8);for(let i=0;i<4;i++){const a=i*PI/2+.4;cyl(lot,.2,.42,25.6+Math.cos(a)*1,.21,14.5+Math.sin(a)*1,M.stone,10)}
 // water jars by wing
@@ -370,12 +457,12 @@ sc.traverse(o=>{if(o.isMesh)o.receiveShadow=true});
 const nl=[];[[3.8,2.6,-.6],[15.5,3.5,12.6],[27.4,2.8,19.4],[3.8,3.2,12]].forEach(([x,y,z])=>{const l=new T.PointLight('#ffc874',0,16,2);l.position.set(x-15.4,y,z-15);sc.add(l);nl.push(l)});
 
 // ---------- labels ----------
-const LB=[["Cổng ngõ",3.8,4.9,0],["Bình phong",3.8,3,4.6],["Sân tụ họp, dựng rạp đám giỗ",15.5,.6,7.2],["Nhà thờ 2 tầng",15.5,11.6,19],["Nhà ngang: bếp, ăn cỗ",3.5,6,17.5],["Ao cá Koi",27.4,.6,12],["Thủy đình",27.4,5.2,19.4],["Vườn cây ăn trái",12,4.2,28.4],["Đường bê tông 5m",12,.4,-3.3]].map(([t,x,y,z])=>{const d=document.createElement('div');d.className='lb';d.textContent=t;view.appendChild(d);return{d,v:new T.Vector3(x-15.4,y,z-15)}});
+const LB=[["Cổng ngõ: ô tô vào được",3.8,4.9,0],["Bình phong",16.6,3,3.4],["Đậu 3–4 ô tô",9.9,2.2,5.2],["Cau voi dọc rào",13,8.6,1.45],["Sân tụ họp, dựng rạp đám giỗ",15.5,.6,7.2],["Nhà thờ 2 tầng",15.5,11.6,19],["Nhà ngang: bếp, ăn cỗ",3.5,6,17.5],["Ao cá Koi",27.4,.6,12],["Thủy đình",27.4,5.2,19.4],["Vườn cây lâu năm",12,5.2,28],["Đường bê tông 5m",12,.4,-3.3]].map(([t,x,y,z])=>{const d=document.createElement('div');d.className='lb';d.textContent=t;view.appendChild(d);return{d,v:new T.Vector3(x-15.4,y,z-15)}});
 const tv=new T.Vector3();
 function placeLabels(w,h){for(const l of LB){tv.copy(l.v).project(cam);const vis=tv.z<1&&Math.abs(tv.x)<1.05&&Math.abs(tv.y)<1.05;l.d.style.display=vis?'':'none';if(vis)l.d.style.transform=`translate(${(tv.x+1)/2*w}px,${(1-tv.y)/2*h}px) translate(-50%,-100%)`}}
 
 // ---------- views ----------
-const VW={'toan-canh':[[-26,30,-38],[1,2,2]],'mat-tien':[[.1,3.2,-23.5],[.1,4.6,4]],'mat-tien-cao':[[.1,15,-30],[.1,3,2]],'cong-ngo':[[-3.5,1.8,-20.5],[-11.2,2.2,-15]],'san':[[-7.5,2.6,-10.5],[1.5,4.5,3]],'ao-ca':[[7.5,4,-12],[12,1,0]],'mat-bang':[[0,70,.01],[0,0,0]]};
+const VW={'noi-that':[[.1,21,-8.5],[.1,1,4.6]],'noi-that-2':[[.1,22,-6],[.1,4.5,4]],'toan-canh':[[-26,30,-38],[1,2,2]],'mat-tien':[[.1,3.2,-23.5],[.1,4.6,4]],'mat-tien-cao':[[.1,15,-30],[.1,3,2]],'cong-ngo':[[-3.5,1.8,-20.5],[-11.2,2.2,-15]],'san':[[-7.5,2.6,-10.5],[1.5,4.5,3]],'ao-ca':[[7.5,4,-12],[12,1,0]],'mat-bang':[[0,70,.01],[0,0,0]]};
 let fly=null;
 function go(n,inst){const v=VW[n]||VW['toan-canh'];document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===(VW[n]?n:'toan-canh')));
  const to={p:new T.Vector3(...v[0]),t:new T.Vector3(...v[1])};if(inst||matchMedia('(prefers-reduced-motion:reduce)').matches){cam.position.copy(to.p);ctl.target.copy(to.t)}else fly={fp:cam.position.clone(),ft:ctl.target.clone(),to,t:0}}
@@ -384,7 +471,10 @@ addEventListener('hashchange',()=>go(location.hash.slice(1)));
 go(location.hash.slice(1),true);
 
 const tog=(id,f)=>{const b=document.getElementById(id);b.addEventListener('click',()=>{const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);f(on)})};
-tog('bRoof',on=>{M.tile.color.set(on?'#b4553a':'#5d636b').convertSRGBToLinear();M.ridge.color.set(on?'#7a2e1c':'#3f4449').convertSRGBToLinear()});
+tog('bRoof',on=>{M.tile.color.set(on?'#5d636b':'#b4553a').convertSRGBToLinear();M.ridge.color.set(on?'#3f4449':'#7a2e1c').convertSRGBToLinear()});
+{const b=document.getElementById('bInt'),T3=['Nội thất: tắt','Nội thất: tầng 1','Nội thất: tầng 2'];let md=0;
+ const set=n=>{md=n;b.textContent=T3[n];b.setAttribute('aria-pressed',n>0);RS.visible=RW.visible=n===0;RM.visible=FR.visible=n===0;UP.visible=SL.visible=n!==1;view.classList.toggle('nolb',n>0||document.getElementById('bLb').getAttribute('aria-pressed')!=='true');if(n&&!/noi-that/.test(location.hash))go(n===1?'noi-that':'noi-that-2')};
+ b.addEventListener('click',()=>set((md+1)%3));const hs=()=>set(location.hash==='#noi-that'?1:location.hash==='#noi-that-2'?2:0);addEventListener('hashchange',hs);if(/noi-that/.test(location.hash))hs()}
 tog('bLb',on=>view.classList.toggle('nolb',!on));
 tog('bRot',on=>ctl.autoRotate=on);
 tog('bNight',on=>{sc.background.set(on?'#141b2c':'#bcd5e6');sc.fog.color.set(on?'#141b2c':'#bcd5e6');hemi.intensity=on?.07:.75;sun.intensity=on?.07:1.35;sun.color.set(on?'#9fb4ff':'#fff3dd');
