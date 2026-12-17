@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nhà thờ tự sân vườn ao cá – phối cảnh 3D</title>
+<meta name="claude:search" content="Phối cảnh 3D xoay được của một khu nhà thờ tự kiến trúc cổ: nhà thờ hai tầng mái ngói cong, nhà ngang, sân tụ họp, ao cá, thủy đình, vườn cây, tường rào và cổng ngõ có mái ngói trước đường bê tông. Người xem xoay, phóng to, chọn góc nhìn, đổi màu ngói, xem ngày hay tối. Bên dưới là bảng công năng, diện tích và ghi chú kỹ thuật.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#15110f);--ink:light-dark(#1d1714,#f1ebe6);--mute:light-dark(#5d544e,#b9aea6);--band:#2b1d17;--bandink:#f6efe9;--acc:#b3261e;--line:light-dark(#e6dfda,#3a302b);--soft:light-dark(#f6f2ef,#1f1916)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+header{background:var(--band);color:var(--bandink);padding:22px 16px 18px}
+.w{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(28px,4.4vw,46px);line-height:1.05;margin:0 0 8px;font-weight:800}
+header p{margin:0;color:#d8cbc2;max-width:70ch}
+#view{position:relative;height:min(76vh,760px);min-height:420px;background:#cfe0ea;overflow:hidden}
+#view canvas{display:block;width:100%;height:100%;touch-action:none}
+#load{position:absolute;inset:0;display:grid;place-items:center;color:#2b1d17;font-weight:600}
+.lb{position:absolute;left:0;top:0;transform:translate(-50%,-100%);background:rgba(43,29,23,.86);color:#fff;font-size:13px;padding:3px 8px;border-radius:4px;white-space:nowrap;pointer-events:none}
+.lb::after{content:"";position:absolute;left:50%;bottom:-5px;margin-left:-5px;border:5px solid transparent;border-bottom:0;border-top-color:rgba(43,29,23,.86)}
+#view.nolb .lb{display:none}
+.bar{background:var(--band);padding:10px 16px}
+.bar .w{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.bar b{color:#d8cbc2;font-weight:600;font-size:14px;margin-right:4px}
+button{font:600 15px "Be Vietnam Pro",system-ui,sans-serif;min-height:44px;padding:0 14px;border-radius:6px;border:1px solid #6b5247;background:#3a2a22;color:#f6efe9;cursor:pointer}
+button[aria-pressed=true]{background:var(--acc);border-color:var(--acc)}
+button:focus-visible{outline:3px solid #ffcf7a;outline-offset:2px}
+.sp{flex:1}
+main{padding:28px 16px 40px}
+h2{font-size:clamp(22px,2.6vw,30px);line-height:1.15;margin:0 0 12px}
+section{margin:0 0 36px}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:28px}
+.kf{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:0 0 30px}
+.kf div{background:var(--soft);padding:14px;border-radius:8px}
+.kf strong{display:block;font-size:30px;line-height:1.1;color:var(--acc)}
+.kf span{color:var(--mute);font-size:14px}
+.row{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 4.5em;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line);font-size:15px}
+.row i{display:block;height:14px;border-radius:3px;background:var(--acc)}
+.row em{font-style:normal;text-align:right;font-weight:600}
+ul{padding-left:1.2em;margin:0}li{margin:0 0 8px}
+.note{color:var(--mute);font-size:14px}
+.fl{display:grid;gap:10px}
+.fl div{border-left:4px solid var(--acc);padding:4px 0 4px 12px}
+.fl b{display:block}
+footer{background:var(--band);color:#d8cbc2;padding:18px 16px;font-size:14px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="w">
+<h1>Nhà thờ tự, sân vườn và ao cá</h1>
+<p>Phương án 3D theo kiến trúc cổ cho khu đất sâu khoảng 30 m, mặt trước giáp đường bê tông 5 m. Nhà dùng để thờ cúng ông bà, làm đám giỗ và để 8 gia đình con cháu (trên 30 người) về tụ họp.</p>
+</div></header>
+
+<div id="view"><div id="load">Đang dựng mô hình 3D…</div></div>
+<div class="bar"><div class="w">
+<b>Góc nhìn</b>
+<button data-v="toan-canh" aria-pressed="true">Toàn cảnh</button>
+<button data-v="cong-ngo">Cổng ngõ</button>
+<button data-v="san">Sân &amp; nhà thờ</button>
+<button data-v="ao-ca">Ao cá</button>
+<button data-v="mat-bang">Mặt bằng</button>
+<span class="sp"></span>
+<button id="bRoof" aria-pressed="false">Ngói đỏ</button>
+<button id="bNight" aria-pressed="false">Buổi tối</button>
+<button id="bLb" aria-pressed="true">Ghi chú</button>
+<button id="bRot" aria-pressed="false">Tự xoay</button>
+</div></div>
+
+<main><div class="w">
+<div class="kf">
+<div><strong>≈ 910 m²</strong><span>khu đất (mặt tiền 18,85 m + 12,03 m, sâu 30 m)</span></div>
+<div><strong>192 m²</strong><span>tầng 1 nhà thờ, gồm hiên rộng 2,2 m</span></div>
+<div><strong>≈ 265 m²</strong><span>sân lát gạch, dựng rạp được 25–30 mâm</span></div>
+<div><strong>40–50</strong><span>người ngồi trong đại sảnh khi trời mưa</span></div>
+</div>
+
+<section class="g2">
+<div>
+<h2>Sân rộng ở trước, nhà thờ ở giữa, vườn và ao bao quanh</h2>
+<div id="areas"></div>
+<p class="note">Diện tích đo theo mô hình, có thể sai lệch vài phần trăm.</p>
+</div>
+<div>
+<h2>Bố trí cho 8 gia đình về tụ họp</h2>
+<div class="fl">
+<div><b>Tầng 2: gian thờ gia tiên</b>Ban thờ đặt ở gian giữa tầng trên cùng, phía trên không có người ở. Hai gian bên làm 2 phòng nghỉ cho con cháu ở xa về.</div>
+<div><b>Tầng 1: đại sảnh ba gian thông nhau</b>Rộng khoảng 15 × 9,4 m. Ngày thường dùng để tiếp khách. Ngày giỗ, nếu trời mưa, kê được 7–8 mâm cho 40–50 người.</div>
+<div><b>Hiên cột gỗ phía trước</b>Hiên rộng 2,2 m có 6 cột gỗ và tam cấp ở giữa, dùng làm chỗ ngồi chuyển tiếp giữa nhà và sân.</div>
+<div><b>Nhà ngang (5,5 × 13,8 m)</b>Gồm bếp lớn để nấu cỗ, kho đồ lễ, chỗ rửa, 2 WC và 1 phòng nghỉ. Hiên có cột nhìn ra sân để dọn mâm cho nhanh.</div>
+<div><b>Sân lát gạch đỏ</b>Ngày giỗ dựng rạp được 25–30 mâm, tức khoảng 150–180 khách. Ngày thường để trống cho con cháu chơi.</div>
+<div><b>Ao cá và thủy đình</b>Ao cá Koi có non bộ. Thủy đình nằm một nửa trên mặt ao, làm chỗ ngồi uống trà.</div>
+</div>
+</div>
+</section>
+
+<section class="g2">
+<div>
+<h2>Tường rào và cổng ngõ dựng theo bản vẽ</h2>
+<ul>
+<li>Đoạn mặt tiền thẳng dài 18,85 m, chia module 2.850, trụ 300. Đoạn mặt tiền gãy góc dài 12,03 m.</li>
+<li>Cổng rộng 3.690, đặt giữa 2 trụ 600. Trên cổng có mái ngói cong cùng kiểu với mái nhà, cánh cổng sắt 4 cánh.</li>
+<li>Phần tường dưới cao 0,75 m, ốp đá xanh. Phía trên là song sắt sơn xám. Đầu mỗi trụ có đèn lồng.</li>
+<li>Bình phong đối diện cổng có hình tròn chữ Phúc, giúp che bớt tầm nhìn thẳng vào sân.</li>
+<li>Tường hai bên và phía sau xây kín, cao 2,1 m, có mái ngói như ảnh mẫu.</li>
+</ul>
+</div>
+<div>
+<h2>Hạng mục kỹ thuật ASIANCO đảm nhận</h2>
+<ul>
+<li><b>Chống sét:</b> kim thu sét đặt ở 2 đầu bờ nóc (đã có trong mô hình) và cọc tiếp địa. Đây là hạng mục cần thiết vì nhà cao và đứng giữa vườn.</li>
+<li><b>Chiếu sáng:</b> đèn lồng trên trụ rào, đèn hắt cột hiên, đèn sân vườn và đèn ao.</li>
+<li><b>Điện nhẹ:</b> camera bao quát cổng, sân và ao; chuông cổng; wifi phủ sân để phục vụ ngày giỗ.</li>
+<li><b>Cấp thoát nước:</b> bơm lọc tuần hoàn cho ao Koi, thoát nước mặt sân và nước cấp cho bếp nấu cỗ.</li>
+<li><b>PCCC:</b> bình chữa cháy và đầu báo khói ở gian thờ (do có hương đèn) và ở bếp.</li>
+</ul>
+</div>
+</section>
+
+<section>
+<h2>Cần chốt trước khi triển khai bản vẽ kỹ thuật</h2>
+<ul>
+<li>Đây là phương án ý tưởng. Kích thước nhà và vị trí các hạng mục là giả định dựa trên bản vẽ tường rào. Cần đo hiện trạng và mốc ranh thực tế.</li>
+<li>Bản vẽ ghi “Sân anh Quyền” ở phía cổng và “Sân nhà mẹ” ở bên phải. Mô hình đang coi cả hai là một khu chung. Nếu tách ranh, cần dời nhà ngang hoặc mở thêm cổng.</li>
+<li>Hướng nhà và cao độ ban thờ cần xem theo tuổi người đứng tên. Cần xin phép xây dựng.</li>
+<li>Màu ngói có hai lựa chọn: xám như ảnh mẫu hoặc đỏ đồng bộ với cổng mẫu. Bấm nút “Ngói đỏ” ở trên để so sánh.</li>
+</ul>
+</section>
+</div></main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+{
+const AR=[["Khu đất",910],["Sân lát gạch",265],["Tầng 1 nhà thờ",192],["Vườn cây, cỏ",190],["Tầng 2 nhà thờ",91],["Nhà ngang",76],["Ao cá",55]];
+document.getElementById('areas').innerHTML=AR.map(([n,a])=>`<div class="row"><span>${n}</span><i style="width:${a/910*100}%"></i><em>${a} m²</em></div>`).join('');
+
+const view=document.getElementById('view');
+if(!window.THREE){document.getElementById('load').textContent='Không tải được thư viện 3D. Hãy kiểm tra mạng rồi tải lại trang.';}
+else{
+const T=THREE,PI=Math.PI;
+let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+
+// ---------- textures ----------
+function cv(w,h,f){const c=document.createElement('canvas');c.width=w;c.height=h;f(c.getContext('2d'),w,h);const t=new T.CanvasTexture(c);t.wrapS=t.wrapT=T.RepeatWrapping;t.encoding=T.sRGBEncoding;t.anisotropy=4;return t}
+const texTile=cv(128,128,(g,w,h)=>{g.fillStyle='#d8d8d8';g.fillRect(0,0,w,h);for(let x=0;x<w;x+=32){const gr=g.createLinearGradient(x,0,x+32,0);gr.addColorStop(0,'#8a8a8a');gr.addColorStop(.35,'#e6e6e6');gr.addColorStop(.7,'#bdbdbd');gr.addColorStop(1,'#6e6e6e');g.fillStyle=gr;g.fillRect(x,0,32,h)}g.fillStyle='rgba(0,0,0,.28)';for(let y=0;y<h;y+=64)g.fillRect(0,y,w,5)});
+const texBrick=cv(256,256,(g,w,h)=>{g.fillStyle='#b7a79a';g.fillRect(0,0,w,h);for(let y=0;y<h;y+=32)for(let x=-64;x<w;x+=64){const o=(y/32)%2?32:0;const l=48+rnd()*18|0;g.fillStyle=`rgb(${168+rnd()*30|0},${82+rnd()*22|0},${58+rnd()*16|0})`;g.fillRect(x+o+2,y+2,60,28)}});
+const texGrass=cv(256,256,(g,w,h)=>{g.fillStyle='#6b944a';g.fillRect(0,0,w,h);for(let i=0;i<5000;i++){g.fillStyle=`rgba(${40+rnd()*60|0},${100+rnd()*60|0},${30+rnd()*30|0},.5)`;g.fillRect(rnd()*w,rnd()*h,2,3)}});
+const texStone=cv(256,128,(g,w,h)=>{g.fillStyle='#5b6658';g.fillRect(0,0,w,h);for(let y=0;y<h;y+=32)for(let x=0;x<w;){const l=30+rnd()*50;const v=80+rnd()*40|0;g.fillStyle=`rgb(${v-8},${v+6},${v-6})`;g.fillRect(x+2,y+2,l-3,28);x+=l}});
+const texLat=cv(128,256,(g,w,h)=>{g.fillStyle='#6b2e1c';g.fillRect(0,0,w,h);g.fillStyle='#2a140c';for(let y=12;y<150;y+=16)for(let x=12;x<w-12;x+=16)g.fillRect(x+2,y+2,12,12);g.fillStyle='#5a2616';g.fillRect(8,168,w-16,76);g.strokeStyle='#3b1a10';g.lineWidth=4;g.strokeRect(16,176,w-32,60)});
+const texCon=cv(256,256,(g,w,h)=>{g.fillStyle='#b9b6ae';g.fillRect(0,0,w,h);for(let i=0;i<3000;i++){g.fillStyle=`rgba(0,0,0,${rnd()*.08})`;g.fillRect(rnd()*w,rnd()*h,2,2)}g.fillStyle='rgba(60,60,60,.5)';g.fillRect(0,0,w,3)});
+
+// ---------- materials ----------
+const S=(c,o={})=>{const m=new T.MeshStandardMaterial(Object.assign({color:c,roughness:.85},o));m.color.convertSRGBToLinear();m.emissive.convertSRGBToLinear();return m};
+const M={plaster:S('#f2eee6'),plaster2:S('#e7e1d6'),wood:S('#6e2f1c',{roughness:.6}),woodD:S('#43200f',{roughness:.6}),
+tile:S('#5d636b',{map:texTile,side:T.DoubleSide}),ridge:S('#3f4449'),stone:S('#b5ada1'),stoneD:S('#8d877d'),
+pave:S('#ffffff',{map:texBrick}),grass:S('#ffffff',{map:texGrass}),grassOut:S('#5f8a3f'),clad:S('#ffffff',{map:texStone}),
+pillar:S('#e6dccb'),iron:S('#3b4045',{metalness:.5,roughness:.5}),lat:S('#ffffff',{map:texLat,roughness:.6}),
+glass:S('#26323a',{roughness:.2,metalness:.3,emissive:'#000000'}),con:S('#ffffff',{map:texCon}),
+lamp:S('#fff1c9',{emissive:'#ffcf7a',emissiveIntensity:.25}),
+water:new T.MeshPhongMaterial({color:'#2d6c70',shininess:90,specular:'#9fd',transparent:true,opacity:.88}),
+leaf:[S('#3f7a35'),S('#4d8a3a'),S('#356b2e'),S('#5c9440')],trunk:S('#6b5040'),
+koi:S('#ff7a2a',{emissive:'#401000'}),koiW:S('#f4f0ea'),pad:S('#4f9a3e',{side:T.DoubleSide}),lotus:S('#f39ab5'),
+pot:S('#8c4a2c'),red:S('#a3241c'),gold:S('#c9a24a',{metalness:.6,roughness:.4})};
+
+// ---------- scene ----------
+const R=new T.WebGLRenderer({antialias:true});
+R.setPixelRatio(Math.min(devicePixelRatio,2));R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;
+R.outputEncoding=T.sRGBEncoding;R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=1;
+document.getElementById('load').remove();view.appendChild(R.domElement);
+const sc=new T.Scene();sc.background=new T.Color('#bcd5e6');sc.fog=new T.Fog('#bcd5e6',150,330);
+const cam=new T.PerspectiveCamera(42,1,.3,600);
+const ctl=new T.OrbitControls(cam,R.domElement);ctl.enableDamping=true;ctl.maxPolarAngle=PI/2-.04;ctl.minDistance=4;ctl.maxDistance=160;ctl.autoRotateSpeed=.6;
+const hemi=new T.HemisphereLight('#e8f2ff','#6d7f4f',.75);sc.add(hemi);
+const sun=new T.DirectionalLight('#fff3dd',1.35);sun.position.set(-30,48,-26);sun.castShadow=true;
+Object.assign(sun.shadow.camera,{left:-38,right:38,top:38,bottom:-38,near:1,far:150});sun.shadow.mapSize.set(2048,2048);sun.shadow.bias=-.0004;sun.shadow.normalBias=.03;sc.add(sun);
+
+const lot=new T.Group();lot.position.set(-15.4,0,-15);sc.add(lot);
+function box(p,w,h,d,x,y,z,m,ry){const o=new T.Mesh(new T.BoxGeometry(w,h,d),m);o.position.set(x,y,z);if(ry)o.rotation.y=ry;p.add(o);return o}
+function cyl(p,r,h,x,y,z,m,seg=12,r2){const o=new T.Mesh(new T.CylinderGeometry(r2??r,r,h,seg),m);o.position.set(x,y,z);p.add(o);return o}
+const V2=(x,z)=>new T.Vector2(x,-z);
+function flat(p,pts,y,m,holes=[],uvs=1){const s=new T.Shape(pts.map(q=>V2(...q)));holes.forEach(hh=>s.holes.push(new T.Path(hh.map(q=>V2(...q)))));const g=new T.ShapeGeometry(s);g.rotateX(-PI/2);
+ const uv=g.attributes.uv;for(let i=0;i<uv.count;i++)uv.setXY(i,uv.getX(i)*uvs,uv.getY(i)*uvs);const o=new T.Mesh(g,m);o.position.y=y;o.receiveShadow=true;p.add(o);return o}
+
+// ---------- lot geometry ----------
+const a8=8*PI/180,P0=[0,0],P1=[18.85,0],P2=[18.85+12.03*Math.cos(a8),12.03*Math.sin(a8)],XR=P2[0],ZB=30;
+const LOT=[P0,P1,P2,[XR,ZB],[0,ZB]];
+const pond=[];for(let i=0;i<48;i++){const t=i/48*2*PI;const k=1+.07*Math.sin(3*t+1)+.05*Math.cos(5*t);pond.push([27.4+2.45*k*Math.cos(t),12.6+7*k*Math.sin(t)])}
+const pondIn=(s)=>pond.map(([x,z])=>[27.4+(x-27.4)*s,12.6+(z-12.6)*s]);
+
+// outside ground + road
+flat(lot,[[-140,-140],[170,-140],[170,170],[-140,170]],-.02,M.grassOut,[LOT]);
+function offs(pts,d){const r=[];for(let i=0;i<pts.length;i++){const a=pts[Math.max(i-1,0)],b=pts[i],c=pts[Math.min(i+1,pts.length-1)];
+ const n1=i>0?nrm(a,b):nrm(b,c),n2=i<pts.length-1?nrm(b,c):nrm(a,b);let nx=n1[0]+n2[0],nz=n1[1]+n2[1];const l=Math.hypot(nx,nz);nx/=l;nz/=l;const k=1/(nx*n1[0]+nz*n1[1]);r.push([b[0]+nx*d*k,b[1]+nz*d*k])}return r}
+function nrm(a,b){const dx=b[0]-a[0],dz=b[1]-a[1],l=Math.hypot(dx,dz);return[dz/l,-dx/l]}
+const RL=[[-40,0],P0,P1,P2,[P2[0]+30*Math.cos(a8),P2[1]+30*Math.sin(a8)]];
+const r0=offs(RL,.15),r1=offs(RL,.75),r2=offs(RL,5.75);
+flat(lot,[...r0,...r1.slice().reverse()],.0,M.pave,[],.6);
+flat(lot,[...r1,...r2.slice().reverse()],.01,M.con,[],.25);
+// curb
+r1.slice(0,-1).forEach((a,i)=>{const b=r1[i+1],L=Math.hypot(b[0]-a[0],b[1]-a[1]);box(lot,L,.15,.15,(a[0]+b[0])/2,.06,(a[1]+b[1])/2,M.stone,Math.atan2(-(b[1]-a[1]),b[0]-a[0]))});
+// lot ground with pond hole
+flat(lot,LOT,.0,M.grass,[pond],.25);
+// pond rim + water
+{const s=new T.Shape(pondIn(1.09).map(q=>V2(...q)));s.holes.push(new T.Path(pond.map(q=>V2(...q))));const g=new T.ExtrudeGeometry(s,{depth:.5,bevelEnabled:false});g.rotateX(-PI/2);const o=new T.Mesh(g,M.stoneD);o.position.y=-.38;lot.add(o)}
+flat(lot,pond,-.22,M.water);flat(lot,pond,-.5,S('#24342c'));
+// paving: courtyard
+flat(lot,[[.6,.9],[18.85,.9],[24.6,1.7],[24.6,12.6],[.6,12.6]],.025,M.pave,[],.45);
+// path to back + to pavilion
+flat(lot,[[6.6,12.6],[7.4,12.6],[7.4,26.6],[6.6,26.6]],.025,M.pave,[],.45);
+flat(lot,[[23.6,12.6],[24.6,12.6],[24.6,21.5],[23.6,21.5]],.025,M.pave,[],.45);
+flat(lot,[[7.4,25.8],[26,25.8],[26,26.6],[7.4,26.6]],.025,M.pave,[],.45);
+
+// ---------- curved roof ----------
+function roof(p,o){const{cx=0,cz=0,W,D,y0,H,band=0,lift=.5,ridge=true}=o;const m=Math.min(W,D),eM=band||m;
+ const hy=(e,x,z)=>y0+H*Math.pow(e/eM,1.45)+lift*Math.exp(-((W-Math.abs(x))+(D-Math.abs(z)))/(.42*m));
+ const P=[],U=[],N=Math.max(6,Math.round(eM*3));
+ for(const ax of['z','x'])for(const sx of[-1,1]){const L0=ax==='z'?W:D,Sn=Math.round(L0*2)+4,rows=[];
+  for(let i=0;i<=N;i++){const e=eM*i/N,half=L0-e,r=[];for(let j=0;j<=Sn;j++){const s=-half+2*half*j/Sn,x=ax==='z'?s:sx*(W-e),z=ax==='z'?sx*(D-e):s;r.push([cx+x,hy(e,x,z),cz+z,s,e])}rows.push(r)}
+  for(let i=0;i<N;i++)for(let j=0;j<Sn;j++){const a=rows[i][j],b=rows[i][j+1],c=rows[i+1][j+1],d=rows[i+1][j];for(const q of[a,b,c,a,c,d]){P.push(q[0],q[1],q[2]);U.push(q[3]/1.1,q[4]/1.2)}}}
+ const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(P,3));g.setAttribute('uv',new T.Float32BufferAttribute(U,2));g.computeVertexNormals();
+ const ms=new T.Mesh(g,M.tile);p.add(ms);
+ // fascia under eave
+ // hip ridges with curled tips
+ const tube=(pts,r)=>{const o=new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(pts.map(q=>new T.Vector3(...q))),48,r,6),M.ridge);p.add(o)};
+ for(const sx of[-1,1])for(const sz of[-1,1]){const pts=[];for(let i=0;i<=10;i++){const e=eM*(1-i/10),x=sx*(W-e),z=sz*(D-e);pts.push([cx+x,hy(e,x,z)+.1,cz+z])}
+  const l=pts[10],k=Math.min(1,m/4);pts.push([l[0]+sx*.3*k,l[1]+.25*k,l[2]+sz*.3*k],[l[0]+sx*.4*k,l[1]+.6*k,l[2]+sz*.4*k]);tube(pts,.05+m*.012)}
+ if(!band&&ridge){const yR=y0+H+.15,lr=Math.abs(W-D);const along=W>=D;const b=box(p,along?lr+.3:.34,.36,along?.34:lr+.3,cx,yR,cz,M.ridge);
+  for(const s of[-1,1]){const ex=along?[cx+s*lr/2,yR,cz]:[cx,yR,cz+s*lr/2],d=along?[s,0]:[0,s];
+   const k=Math.min(1,m/4);tube([ex,[ex[0]+d[0]*.35*k,yR+.1*k,ex[2]+d[1]*.35*k],[ex[0]+d[0]*.55*k,yR+.55*k,ex[2]+d[1]*.55*k],[ex[0]+d[0]*.4*k,yR+.85*k,ex[2]+d[1]*.4*k]],.07+m*.012)}}
+ return{yR:y0+H}}
+
+// ---------- doors & windows ----------
+function panel(p,x,y,z,w,h,ry,kind){const g=new T.Group();g.position.set(x,y,z);g.rotation.y=ry;p.add(g);
+ box(g,w+.16,.12,.1,0,h/2+.06,0,M.woodD);box(g,w+.16,.12,.1,0,-h/2-.06,0,M.woodD);box(g,.12,h,.1,-w/2-.02,0,0,M.woodD);box(g,.12,h,.1,w/2+.02,0,0,M.woodD);
+ if(kind==='door'){const n=Math.max(2,Math.round(w/.8));for(let i=0;i<n;i++){const pw=w/n;const d=box(g,pw-.04,h,.06,-w/2+pw*(i+.5),0,0,M.lat);d.material=M.lat}}
+ else{box(g,w,h,.04,0,0,-.01,M.glass);for(let i=1;i<4;i++)box(g,.05,h,.06,-w/2+w*i/4,0,.01,M.wood);box(g,w,.05,.06,0,h*.15,.01,M.wood)}
+ return g}
+
+// ---------- main house ----------
+const H=new T.Group();lot.add(H);const hx=15.5,hz=19;
+box(H,16,.6,12,hx,.3,hz,M.stone);box(H,16.2,.08,12.2,hx,.62,hz,M.stoneD);
+for(let i=0;i<3;i++)box(H,4.4-i*.3,.2,.35,hx,.1+i*.2,12.85-.35*(2-i)+.0,M.stone);
+box(H,15,3.6,9.4,hx,2.4,19.9,M.plaster);
+// front doors on z=15.2 face
+panel(H,hx,1.95,15.18,3.2,2.6,0,'door');panel(H,11.9,1.95,15.18,2.2,2.6,0,'door');panel(H,19.1,1.95,15.18,2.2,2.6,0,'door');
+panel(H,9.3,2.1,15.18,1.2,1.5,0,'win');panel(H,21.7,2.1,15.18,1.2,1.5,0,'win');
+for(const z of[17.5,20.5,23])for(const s of[-1,1])panel(H,hx+s*7.52,2.1,z,1.2,1.5,s*PI/2,'win');
+for(const x of[10,13,18,21])panel(H,x,2.1,24.62,1.2,1.5,0,'win');
+// columns + beams
+const cols=[8.0,11.0,13.8,17.2,20.0,23.0];cols.forEach(x=>{cyl(H,.17,3.3,x,2.3,13.4,M.wood,14);cyl(H,.26,.12,x,.66,13.4,M.stone,14)});
+box(H,15.4,.28,.22,hx,3.9,13.4,M.wood);box(H,15.4,.18,.18,hx,3.55,13.4,M.woodD);
+for(const x of cols)box(H,.16,.2,1.9,x,3.85,14.3,M.wood);
+// red banners (câu đối) on center columns
+for(const x of[13.8,17.2])box(H,.28,2,.04,x,2.2,13.22,M.red);
+box(H,3,.6,.06,hx,3.6,15.15,M.red);box(H,2.7,.4,.07,hx,3.6,15.13,M.gold);
+// lower skirt roof
+roof(H,{cx:hx,cz:hz,W:8.7,D:7,y0:3.95,H:1.25,band:3,lift:.55});
+// upper floor
+box(H,11.4,3.5,8,hx,6.0,19,M.plaster);
+panel(H,hx,6.0,14.98,3.4,2.5,0,'door');
+for(const x of[11.4,19.6])panel(H,x,6.15,14.98,1.3,1.5,0,'win');
+for(const z of[17.5,20.5])for(const s of[-1,1])panel(H,hx+s*5.72,6.15,z,1.2,1.4,s*PI/2,'win');
+for(const x of[12,19])panel(H,x,6.15,23.02,1.2,1.4,0,'win');
+// upper wooden frieze
+box(H,11.6,.3,8.2,hx,7.65,19,M.wood);
+roof(H,{cx:hx,cz:hz,W:7.1,D:5.4,y0:7.55,H:2.9,lift:.75});
+// ridge ornament: moon + lightning rods
+{const yR=7.55+2.9+.15;const moon=new T.Mesh(new T.SphereGeometry(.32,16,12),M.gold);moon.position.set(hx,yR+.55,hz);H.add(moon);
+ for(const s of[-1,1]){const t=new T.Mesh(new T.TorusGeometry(.4,.06,6,12,PI),M.ridge);t.position.set(hx+s*.75,yR+.25,hz);H.add(t);
+  cyl(H,.02,1.4,hx+s*1.7,yR+.8,hz,M.iron,6);}}
+
+// ---------- side wing (nhà ngang) ----------
+const Wg=new T.Group();lot.add(Wg);
+box(Wg,5.5,.45,13.8,3.55,.225,17.5,M.stone);
+box(Wg,3.8,3.2,13,2.9,2.05,17.5,M.plaster);
+[12,14.6,17.2,19.8,22.4].forEach((z,i)=>panel(Wg,4.82,1.75,z,i===2?2:1.4,i===2?2.4:1.4,PI/2,i===2?'door':'door'));
+for(let z=11.2;z<=23.9;z+=2.53){cyl(Wg,.14,3,6.0,1.95,z,M.wood,12)}
+box(Wg,.2,.24,13.2,6.0,3.45,17.5,M.wood);
+roof(Wg,{cx:3.55,cz:17.5,W:3.05,D:7.6,y0:3.45,H:2.1,lift:.45});
+
+// ---------- pavilion on pond ----------
+const Pv=new T.Group();lot.add(Pv);const px=27.4,pz=19.4;
+box(Pv,3.4,.2,3.4,px,.25,pz,M.wood);for(const a of[-1,1])for(const b of[-1,1]){cyl(Pv,.12,2.8,px+a*1.45,1.65,pz+b*1.45,M.wood);cyl(Pv,.12,.7,px+a*1.45,-.1,pz+b*1.45,M.stoneD)}
+for(const s of[-1,1]){box(Pv,3,.08,.08,px,.85,pz+s*1.45,M.wood);box(Pv,.08,.08,3,px+s*1.45,.85,pz,M.wood)}
+box(Pv,1.2,.7,1.2,px,.65,pz,M.stone);
+roof(Pv,{cx:px,cz:pz,W:2.4,D:2.4,y0:3.0,H:1.5,lift:.45});
+box(Pv,.25,.25,.25,px,4.6,pz,M.gold);
+// deck from courtyard
+box(lot,2,.15,1.6,25.4,.12,9.5,M.wood);
+
+// pond rock garden
+{const rg=new T.Group();lot.add(rg);[[27.8,7.6,1.1,.9],[27.2,7.9,.8,1.6],[28.3,8.3,.6,1.2],[27.6,7.2,.5,.6]].forEach(([x,z,r,h])=>{const o=new T.Mesh(new T.DodecahedronGeometry(r,0),M.stoneD);o.position.set(x,h*.5-.2,z);o.scale.y=h/r;o.rotation.y=rnd()*3;rg.add(o)});
+ const t=new T.Mesh(new T.IcosahedronGeometry(.45,0),M.leaf[1]);t.position.set(27.3,1.9,7.9);rg.add(t)}
+
+// lotus pads + koi
+const pin=pondIn(.78);for(let i=0;i<16;i++){const t=rnd()*2*PI,rr=.25+.65*Math.sqrt(rnd());const x=27.4+2.1*rr*Math.cos(t),z=12.6+6.2*rr*Math.sin(t);if(z>17.4||(z<9&&z>6.6))continue;
+ const d=new T.Mesh(new T.CircleGeometry(.28+rnd()*.15,12,0,PI*1.85),M.pad);d.rotation.x=-PI/2;d.rotation.z=rnd()*6;d.position.set(x,-.2,z);lot.add(d);
+ if(i%4===0){const f=new T.Mesh(new T.SphereGeometry(.11,8,6),M.lotus);f.position.set(x,-.05,z);f.scale.y=1.3;lot.add(f)}}
+const kois=[];for(let i=0;i<9;i++){const k=new T.Group();const b=new T.Mesh(new T.SphereGeometry(.13,10,8),i%3?M.koi:M.koiW);b.scale.set(1,.55,2.6);k.add(b);const tl=new T.Mesh(new T.ConeGeometry(.1,.25,6),M.koi);tl.rotation.x=PI/2;tl.position.z=-.4;k.add(tl);lot.add(k);kois.push({k,ph:rnd()*6.28,sp:.12+rnd()*.12,rx:.9+rnd()*1,rz:2+rnd()*3.2,cz:12+rnd()*1.2})}
+
+// ---------- screen wall (bình phong) ----------
+{const g=new T.Group();g.position.set(3.8,0,4.6);lot.add(g);box(g,3.8,.3,.7,0,.15,0,M.stone);box(g,3.4,2.1,.36,0,1.35,0,M.plaster2);
+ for(const s of[-1,1])box(g,.42,2.4,.46,s*1.75,1.35,0,M.pillar);
+ const d=new T.Mesh(new T.CylinderGeometry(.62,.62,.42,28),M.ridge);d.rotation.x=PI/2;d.position.set(0,1.45,0);g.add(d);
+ const r=new T.Mesh(new T.TorusGeometry(.5,.05,6,28),M.gold);r.position.set(0,1.45,-.22);g.add(r);const r2=r.clone();r2.position.z=.22;g.add(r2);
+ for(const s of[-1,1]){const t=box(g,4.2,.07,.42,0,2.55,s*.17,M.tile);t.rotation.x=s*.45;}box(g,4.3,.12,.12,0,2.65,0,M.ridge)}
+
+// ---------- fences ----------
+const bars=[];
+function fenceLine(a,b,items){const dx=b[0]-a[0],dz=b[1]-a[1],L=Math.hypot(dx,dz);const g=new T.Group();g.position.set(a[0],0,a[1]);g.rotation.y=Math.atan2(-dz,dx);lot.add(g);
+ const k=L/items.reduce((s,i)=>s+i[1],0);let s=0;
+ for(const[t,w0]of items){const w=w0*k,c=s+w/2;s+=w;
+  if(t==='p'){box(g,w,2.3,.32,c,1.15,0,M.pillar);box(g,w+.12,.12,.44,c,2.36,0,M.pillar);box(g,.18,.26,.18,c,2.55,0,M.lamp);box(g,.26,.06,.26,c,2.71,0,M.iron)}
+  else if(t==='f'){box(g,w,.75,.24,c,.375,0,M.clad);box(g,w+.02,.07,.3,c,.785,0,M.pillar);const n=Math.floor(w/.12);for(let i=1;i<n;i++)bars.push([g,c-w/2+i*w/n,1.45,0]);box(g,w,.05,.05,c,2.08,0,M.iron);box(g,w,.05,.05,c,1.0,0,M.iron);box(g,w,.05,.05,c,1.9,0,M.iron)}
+  else if(t==='P'){box(g,w,3.0,.6,c,1.5,0,M.pillar);box(g,w+.12,.12,.72,c,3.0,0,M.pillar);box(g,.2,.3,.2,c,2.35,-.42,M.lamp);box(g,.04,.04,.15,c,2.55,-.33,M.iron)}
+  else if(t==='g'){const n=4,lw=w/n;for(let i=0;i<n;i++){const lc=c-w/2+lw*(i+.5);box(g,lw-.06,.07,.07,lc,.12,0,M.iron);box(g,lw-.06,.07,.07,lc,2.25,0,M.iron);box(g,lw-.06,.06,.06,lc,1.2,0,M.iron);box(g,.07,2.2,.07,lc-lw/2+.06,1.18,0,M.iron);box(g,.07,2.2,.07,lc+lw/2-.06,1.18,0,M.iron);for(let j=1;j<8;j++)bars.push([g,lc-lw/2+.06+(lw-.12)*j/8,1.18,0,2.1])}
+   box(g,w+1.2,.24,.22,c,3.1,-.28,M.wood);box(g,w+1.2,.24,.22,c,3.1,.28,M.wood);
+   roof(g,{cx:c,cz:0,W:w/2+1.05,D:1.35,y0:3.2,H:1.05,lift:.4});
+   cyl(g,.2,.9,c,3.6,0,M.woodD,8)}
+  else if(t==='w'){box(g,w,2.1,.22,c,1.05,0,M.plaster);box(g,w,.35,.24,c,.175,0,M.stoneD);for(const sd of[-1,1]){const tt=box(g,w,.05,.32,c,2.2,sd*.12,M.tile);tt.rotation.x=sd*.5}box(g,w,.1,.1,c,2.3,0,M.ridge)}
+  else if(t==='q'){box(g,w,2.4,.36,c,1.2,0,M.plaster2);box(g,w+.1,.1,.46,c,2.45,0,M.ridge)}}}
+const bays=(L,bay=3)=>{const n=Math.max(1,Math.round((L-.35)/bay));const it=[['q',.35]];for(let i=0;i<n;i++)it.push(['w',(L-.35*(n+1))/n],['q',.35]);return it};
+const front=[['p',.3],['f',1.06],['P',.6],['g',3.69],['P',.6]];for(let i=0;i<4;i++)front.push(['f',2.85],['p',.3]);
+fenceLine(P0,P1,front);
+const ang=[['p',.3]];for(let i=0;i<4;i++)ang.push(['f',2.63],['p',.3]);fenceLine(P1,P2,ang);
+fenceLine([0,30],[0,0],bays(30));fenceLine([XR,P2[1]],[XR,ZB],bays(ZB-P2[1]));fenceLine([XR,ZB],[0,ZB],bays(XR));
+{const g=new T.BoxGeometry(.03,1.3,.03),g2=new T.BoxGeometry(.035,2.1,.035);for(const[p,x,y,z,h]of bars){const o=new T.Mesh(h?g2:g,M.iron);o.position.set(x,y,z);p.add(o)}}
+// hedge inside front fence
+for(const[x0,x1]of[[6.5,18.6]]){box(lot,x1-x0,.7,.6,(x0+x1)/2,.35,.55,M.leaf[2])}
+
+// ---------- plants ----------
+function tree(p,x,z,s=1,kind='round'){const g=new T.Group();g.position.set(x,0,z);p.add(g);
+ if(kind==='palm'){const h=5.5*s;const t=cyl(g,.09,h,0,h/2,0,M.trunk,8,.07);for(let i=0;i<9;i++){const l=new T.Mesh(new T.ConeGeometry(.22,1.9,4),M.leaf[i%3]);l.scale.z=.25;const a=i/9*2*PI;l.position.set(Math.cos(a)*.7,h-.2,Math.sin(a)*.7);l.lookAt(Math.cos(a)*3,h-1.3,Math.sin(a)*3);l.rotateX(PI/2);g.add(l)}}
+ else if(kind==='pot'){cyl(g,.42,.6,0,.3,0,M.pot,14,.55);cyl(g,.06,.7,0,.9,0,M.trunk,6);for(let i=0;i<3;i++){const o=new T.Mesh(new T.IcosahedronGeometry(.38*s,0),M.leaf[i%4]);o.position.set((rnd()-.5)*.6,1.25+rnd()*.4,(rnd()-.5)*.6);o.scale.y=.6;g.add(o)}}
+ else if(kind==='shrub'){const o=new T.Mesh(new T.IcosahedronGeometry(.6*s,1),M.leaf[(rnd()*4)|0]);o.position.y=.45*s;o.scale.y=.75;g.add(o)}
+ else{const h=1.8*s;cyl(g,.14*s,h,0,h/2,0,M.trunk,7,.1*s);const n=4+(rnd()*3|0);for(let i=0;i<n;i++){const o=new T.Mesh(new T.IcosahedronGeometry((.9+rnd()*.6)*s,1),M.leaf[(rnd()*4)|0]);o.position.set((rnd()-.5)*1.6*s,h+(.3+rnd()*1.1)*s,(rnd()-.5)*1.6*s);g.add(o)}}
+ return g}
+// back orchard
+for(let x=2;x<30;x+=3.6)tree(lot,x+rnd()*.6,28.2,1+rnd()*.3);
+for(let x=9;x<24;x+=3.4)tree(lot,x,24.8-(rnd()*.3),.7,'shrub');
+// left side behind wing, right side near pavilion
+tree(lot,1.8,26,1.1);tree(lot,25.5,26.8,1.2);tree(lot,29.4,24,1);tree(lot,29.6,27.8,1);
+// areca palms along left & pond
+[[1.2,9.6],[6.8,9.8],[1.4,2.4]].forEach(([x,z])=>tree(lot,x,z,1,'palm'));
+[[24.9,4.2],[29.8,5.2],[30,10],[30,15.5],[24.8,17]].forEach(([x,z])=>tree(lot,x,z,.9+rnd()*.25,'palm'));
+// bonsai pots at house steps and courtyard edge
+[[12.9,12.4],[18.1,12.4]].forEach(([x,z])=>tree(lot,x,z,1.3,'pot'));
+for(let x=8.5;x<23;x+=2.4)tree(lot,x,2.0,.9,'pot');
+[[0.9,5.5],[0.9,7.6],[23.9,7],[23.9,3]].forEach(([x,z])=>tree(lot,x,z,1,'shrub'));
+// stone table by pond
+cyl(lot,.6,.08,25.6,.75,14.5,M.stone,16);cyl(lot,.15,.7,25.6,.37,14.5,M.stone,8);for(let i=0;i<4;i++){const a=i*PI/2+.4;cyl(lot,.2,.42,25.6+Math.cos(a)*1,.21,14.5+Math.sin(a)*1,M.stone,10)}
+// water jars by wing
+[[6.6,22.6],[6.6,23.4]].forEach(([x,z])=>{const o=new T.Mesh(new T.SphereGeometry(.4,14,10),M.pot);o.scale.y=1.1;o.position.set(x,.45,z);lot.add(o)});
+// surroundings
+for(let i=0;i<70;i++){const a=rnd()*2*PI,r=26+rnd()*40;const x=15.4+Math.cos(a)*r*1.1,z=15+Math.sin(a)*r;if(z<-8&&z>-16)continue;if(z>-8&&z<34&&x>-3&&x<34)continue;tree(lot,x,z,1.2+rnd()*1.2)}
+for(let x=-30;x<70;x+=5.5)tree(lot,x+rnd()*2,-10.5-rnd()*3,1.1+rnd()*.5);
+
+// garden lamps
+const glights=[];[[7,6],[24,6],[7,12],[24,12],[23.8,20],[7.0,25.5]].forEach(([x,z])=>{cyl(lot,.05,1,x,.5,z,M.iron,6);box(lot,.22,.28,.22,x,1.1,z,M.lamp)});
+
+lot.traverse(o=>{if(o.isMesh){o.castShadow=o.material!==M.water;o.receiveShadow=true}});
+sc.traverse(o=>{if(o.isMesh)o.receiveShadow=true});
+
+// night lights
+const nl=[];[[3.8,2.6,-.6],[15.5,3.5,12.6],[27.4,2.8,19.4],[3.8,3.2,12]].forEach(([x,y,z])=>{const l=new T.PointLight('#ffc874',0,16,2);l.position.set(x-15.4,y,z-15);sc.add(l);nl.push(l)});
+
+// ---------- labels ----------
+const LB=[["Cổng ngõ",3.8,4.9,0],["Bình phong",3.8,3,4.6],["Sân tụ họp, dựng rạp đám giỗ",15.5,.6,7.2],["Nhà thờ 2 tầng",15.5,11.6,19],["Nhà ngang: bếp, ăn cỗ",3.5,6,17.5],["Ao cá Koi",27.4,.6,12],["Thủy đình",27.4,5.2,19.4],["Vườn cây ăn trái",12,4.2,28.4],["Đường bê tông 5m",12,.4,-3.3]].map(([t,x,y,z])=>{const d=document.createElement('div');d.className='lb';d.textContent=t;view.appendChild(d);return{d,v:new T.Vector3(x-15.4,y,z-15)}});
+const tv=new T.Vector3();
+function placeLabels(w,h){for(const l of LB){tv.copy(l.v).project(cam);const vis=tv.z<1&&Math.abs(tv.x)<1.05&&Math.abs(tv.y)<1.05;l.d.style.display=vis?'':'none';if(vis)l.d.style.transform=`translate(${(tv.x+1)/2*w}px,${(1-tv.y)/2*h}px) translate(-50%,-100%)`}}
+
+// ---------- views ----------
+const VW={'toan-canh':[[-26,30,-38],[1,2,2]],'cong-ngo':[[-3.5,1.8,-20.5],[-11.2,2.2,-15]],'san':[[-7.5,2.6,-10.5],[1.5,4.5,3]],'ao-ca':[[7.5,4,-12],[12,1,0]],'mat-bang':[[0,70,.01],[0,0,0]]};
+let fly=null;
+function go(n,inst){const v=VW[n]||VW['toan-canh'];document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===(VW[n]?n:'toan-canh')));
+ const to={p:new T.Vector3(...v[0]),t:new T.Vector3(...v[1])};if(inst||matchMedia('(prefers-reduced-motion:reduce)').matches){cam.position.copy(to.p);ctl.target.copy(to.t)}else fly={fp:cam.position.clone(),ft:ctl.target.clone(),to,t:0}}
+document.querySelectorAll('[data-v]').forEach(b=>b.addEventListener('click',()=>{history.replaceState(null,'','#'+b.dataset.v);go(b.dataset.v)}));
+addEventListener('hashchange',()=>go(location.hash.slice(1)));
+go(location.hash.slice(1),true);
+
+const tog=(id,f)=>{const b=document.getElementById(id);b.addEventListener('click',()=>{const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);f(on)})};
+tog('bRoof',on=>{M.tile.color.set(on?'#b4553a':'#5d636b').convertSRGBToLinear();M.ridge.color.set(on?'#7a2e1c':'#3f4449').convertSRGBToLinear()});
+tog('bLb',on=>view.classList.toggle('nolb',!on));
+tog('bRot',on=>ctl.autoRotate=on);
+tog('bNight',on=>{sc.background.set(on?'#141b2c':'#bcd5e6');sc.fog.color.set(on?'#141b2c':'#bcd5e6');hemi.intensity=on?.07:.75;sun.intensity=on?.07:1.35;sun.color.set(on?'#9fb4ff':'#fff3dd');
+ M.lamp.emissiveIntensity=on?3:.25;M.glass.emissive.set(on?'#c98a3a':'#000000').convertSRGBToLinear();nl.forEach(l=>l.intensity=on?2.2:0)});
+
+// ---------- loop ----------
+function size(){const w=view.clientWidth,h=view.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
+new ResizeObserver(size).observe(view);size();
+const clk=new T.Clock();
+R.setAnimationLoop(()=>{const dt=Math.min(clk.getDelta(),.05),t=clk.elapsedTime;
+ if(fly){fly.t=Math.min(1,fly.t+dt/1.4);const e=fly.t<.5?2*fly.t*fly.t:1-((-2*fly.t+2)**2)/2;cam.position.lerpVectors(fly.fp,fly.to.p,e);ctl.target.lerpVectors(fly.ft,fly.to.t,e);if(fly.t>=1)fly=null}
+ for(const f of kois){const a=f.ph+t*f.sp;f.k.position.set(27.4+f.rx*Math.cos(a),-.27,f.cz+f.rz*Math.sin(a));f.k.rotation.y=Math.atan2(-f.rx*Math.sin(a)*1,f.rz*Math.cos(a))+(f.sp>0?0:PI)}
+ ctl.update();R.render(sc,cam);placeLabels(view.clientWidth,view.clientHeight)});
+}
+}
+</script>
+</body>
+</html>
